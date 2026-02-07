@@ -1,0 +1,38 @@
+{
+  "name": "sistemapedagio",
+  "version": "1.0.0",
+  "description": "Sistema que se conecta a um arduino para controlar uma maquete de pedágio",
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder",
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AntonioLimaJ/SistemaPedagio.git"
+  },
+  "keywords": [
+    "pedagio",
+    "nfc",
+    "rfid",
+    "arduino",
+    "serialport",
+    "electron",
+    "builder"
+  ],
+  "author": "Antonio Lima Jr",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AntonioLimaJ/SistemaPedagio/issues"
+  },
+  "homepage": "https://github.com/AntonioLimaJ/SistemaPedagio#readme",
+  "devDependencies": {
+    "electron": "^40.2.1",
+    "electron-builder": "^26.7.0",
+    "serialport": "^13.0.0"
+  },
+  "dependencies": {
+    "@serialport/parser-readline": "^13.0.0"
+  }
+}

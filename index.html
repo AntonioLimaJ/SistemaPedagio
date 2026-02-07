@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Pedágio v3.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="ph-fill ph-highway"></i> <span>TOLL<span class="highlight">GATE</span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="showScreen('dashboard')">
+                    <i class="ph-bold ph-gauge"></i> Monitoramento
+                </button>
+                <button class="nav-btn" onclick="showScreen('users')">
+                    <i class="ph-bold ph-users"></i> Banco de Dados
+                </button>
+            </nav>
+
+            <div class="control-group" style="margin-top: auto;">
+                <label>Conexão Serial</label>
+                <div class="serial-box">
+                    <select id="port-select"><option>...</option></select>
+                    <button id="btn-connect" class="btn-icon"><i class="ph-bold ph-plugs"></i></button>
+                </div>
+                <div id="connection-status" class="status-badge offline">OFFLINE</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="screen-dashboard" class="screen active">
+                <header>
+                    <h2>Monitoramento em Tempo Real</h2>
+                    <div class="clock" id="clock">00:00:00</div>
+                </header>
+                <div class="grid-cabines" id="booth-container"></div>
+            </section>
+
+            <section id="screen-users" class="screen" style="display: none;">
+                <header>
+                    <h2>Gerenciamento de Clientes RFID</h2>
+                </header>
+
+                <div class="db-container">
+                    <div class="card form-card">
+                        <h3>Cadastrar / Editar</h3>
+                        <input type="text" id="inp-name" placeholder="Nome do Cliente">
+                        <input type="text" id="inp-rfid" placeholder="ID da Tag RFID (Ex: A3F2...)">
+                        <input type="number" id="inp-balance" placeholder="Saldo Inicial (R$)">
+                        <div class="form-actions">
+                            <button onclick="saveUser()" class="btn-primary">Salvar Cliente</button>
+                            <button onclick="clearForm()" class="btn-secondary">Limpar</button>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>RFID ID</th>
+                                    <th>Saldo (R$)</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-list">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>

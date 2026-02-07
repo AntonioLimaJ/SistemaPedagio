@@ -1,0 +1,140 @@
+:root {
+    --bg-app: #09090b;
+    --bg-sidebar: #18181b;
+    --bg-card: #27272a;
+    --primary: #8b5cf6;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --border: #3f3f46;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { background: var(--bg-app); color: var(--text-main); height: 100vh; overflow: hidden; }
+
+.app-container { display: flex; height: 100%; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 280px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.brand {
+    font-size: 1.5rem; font-weight: 700; color: white; display: flex; align-items: center; gap: 10px;
+}
+.brand .highlight { color: var(--primary); }
+
+.control-group label { display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+
+.serial-box { display: flex; gap: 8px; margin-bottom: 10px; }
+select { flex: 1; background: var(--bg-app); border: 1px solid var(--border); color: white; padding: 8px; border-radius: 6px; outline: none; }
+.btn-icon { background: var(--primary); border: none; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.btn-icon:hover { filter: brightness(1.2); }
+
+.btn-primary { width: 100%; padding: 10px; background: var(--primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn-primary:hover { background: #7c3aed; }
+
+textarea { width: 100%; background: #000; color: var(--warning); border: 1px solid var(--border); padding: 10px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; resize: none; outline: none; }
+
+.status-badge { text-align: center; padding: 5px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+.status-badge.offline { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+.status-badge.online { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+
+.footer-info { margin-top: auto; color: var(--text-muted); font-size: 0.75rem; text-align: center; opacity: 0.5; }
+
+/* --- MAIN CONTENT --- */
+.main-content { flex: 1; padding: 30px; display: flex; flex-direction: column; overflow-y: auto; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+header h2 { font-weight: 600; letter-spacing: -0.5px; }
+.clock { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 1.2rem; background: var(--bg-card); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--border); }
+
+.grid-cabines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* --- CARDS DAS CABINES --- */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); border-color: var(--primary); }
+
+.card-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.card-title { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+
+/* Indicador de Status (Bolinha) */
+.indicator { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 8px var(--danger); transition: 0.3s; }
+.indicator.active { background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+/* Dados da Cabine */
+.data-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); align-items: center; }
+.data-val { color: var(--text-main); font-weight: 600; }
+.data-val.open { color: var(--success); }
+.data-val.closed { color: var(--danger); }
+
+/* RFID & Axle Box */
+.info-box { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; text-align: center; border: 1px dashed var(--border); }
+.rfid-status { font-weight: bold; font-size: 0.9rem; }
+.rfid-status.valid { color: var(--success); }
+.rfid-status.fake { color: var(--danger); animation: blink 0.5s infinite; }
+
+.axle-display { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; color: var(--warning); display: block; }
+.price-display { color: var(--success); font-size: 0.9rem; }
+
+/* Controles */
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.btn-toggle { background: #3f3f46; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s; }
+.btn-toggle:hover { background: #52525b; }
+.btn-toggle.active { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+
+@keyframes blink { 50% { opacity: 0.4; } }
+
+/* --- NAVEGAÇÃO --- */
+.nav-menu { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.nav-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    text-align: left; padding: 12px; border-radius: 6px; cursor: pointer;
+    font-size: 1rem; display: flex; align-items: center; gap: 10px; transition: 0.2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.05); color: white; }
+.nav-btn.active { background: var(--primary); color: white; font-weight: 600; }
+
+/* --- TELA DE USUÁRIOS --- */
+.db-container { display: grid; grid-template-columns: 300px 1fr; gap: 20px; height: 100%; }
+
+.form-card input {
+    width: 100%; padding: 10px; margin-bottom: 10px;
+    background: #121214; border: 1px solid var(--border);
+    color: white; border-radius: 4px;
+}
+.form-actions { display: flex; gap: 10px; }
+.btn-secondary { background: #333; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; }
+
+/* Tabela */
+.user-table { width: 100%; border-collapse: collapse; text-align: left; }
+.user-table th { color: var(--text-muted); padding: 10px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.user-table td { padding: 12px 10px; border-bottom: 1px solid #333; }
+.user-table tr:hover { background: rgba(255,255,255,0.02); }
+
+.btn-delete { color: var(--danger); background: none; border: none; cursor: pointer; padding: 5px; }
+.btn-edit { color: var(--warning); background: none; border: none; cursor: pointer; padding: 5px; margin-right: 10px; }
